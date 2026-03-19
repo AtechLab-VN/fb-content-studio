@@ -68,7 +68,11 @@ function hostFromUrl(url) {
 }
 
 async function apiFetch(path, { method = "GET", body } = {}) {
-  const base = safeText($("api-base")?.value || "").trim() || "https://fb-content-studio-backend.onrender.com";
+  // const base = safeText($("api-base")?.value || "").trim() || "https://fb-content-studio-backend.onrender.com";
+  const base = "https://fb-content-studio-backend.onrender.com";
+  
+  console.log('Calling API to:', base + path); // Thêm log để debug
+  
   const url = `${base}${path}`;
 
   const headers = {};
