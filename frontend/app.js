@@ -1,3 +1,5 @@
+const base = process.env.REACT_APP_API_URL || "http://127.0.0.1:8000";
+
 function $(id) {
   return document.getElementById(id);
 }
@@ -407,7 +409,7 @@ async function checkServer() {
     el.textContent = `OK: ${safeText(json?.message || "Backend đang chạy")}`;
     el.classList.add("server-config");
   } catch (e) {
-    el.textContent = `Không kết nối được backend. Hãy chạy server ở http://127.0.0.1:8000`;
+    el.textContent = `Không kết nối được backend. Hãy chạy server ở ${API_BASE_URL}`;
   }
 }
 
