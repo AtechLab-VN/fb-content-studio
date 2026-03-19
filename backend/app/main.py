@@ -12,16 +12,8 @@ app = FastAPI()
 # In production, restrict origins to your real domains.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://127.0.0.1:5500",
-        "http://localhost:5500",
-        "http://127.0.0.1:5000",
-        "http://localhost:5000",
-        "http://127.0.0.1:8000",
-        "http://localhost:8000",
-        "null",  # when opening index.html via file://
-    ],
-    allow_credentials=False,
+    allow_origins=["*"],  # Cho phép tất cả - CHỈ DÙNG ĐỂ TEST
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )

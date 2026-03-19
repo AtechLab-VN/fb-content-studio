@@ -1,4 +1,15 @@
-const base = process.env.REACT_APP_API_URL || "http://127.0.0.1:8000";
+const base = window.APP_CONFIG?.API_URL || "https://fb-content-studio-backend.onrender.com";
+
+function handleFetchError(err) {
+  console.error('Fetch error:', err);
+  if (err.message.includes('Failed to fetch')) {
+    return 'Không thể kết nối đến backend. Vui lòng kiểm tra: \n' +
+           '1. Backend đã được deploy thành công\n' +
+           '2. URL đúng: ' + base + '\n' +
+           '3. CORS đã được cấu hình trên backend';
+  }
+  return err.message;
+}
 
 function $(id) {
   return document.getElementById(id);
@@ -57,7 +68,7 @@ function hostFromUrl(url) {
 }
 
 async function apiFetch(path, { method = "GET", body } = {}) {
-  const base = safeText($("api-base")?.value || "").trim() || "http://127.0.0.1:8000";
+  const base = safeText($("api-base")?.value || "").trim() || "https://fb-content-studio-backend.onrender.com";
   const url = `${base}${path}`;
 
   const headers = {};
@@ -409,7 +420,7 @@ async function checkServer() {
     el.textContent = `OK: ${safeText(json?.message || "Backend đang chạy")}`;
     el.classList.add("server-config");
   } catch (e) {
-    el.textContent = `Không kết nối được backend. Hãy chạy server ở ${API_BASE_URL}`;
+    el.textContent = `Không kết nối được backend. Hãy chạy server ở ${base}`;
   }
 }
 
@@ -488,7 +499,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (err) {
       renderEmpty($("content-list"), "Không tạo được caption.");
       renderEmpty($("image-grid"), "Không tải được ảnh.");
-      setStatus(safeText(err?.message || err), "error");
+      setStatus(handleFetchError(err), "error");
     }
   });
 
