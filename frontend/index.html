@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FB Content Studio — Atech Lab</title>
+  <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0f0e0c;
+      --ink-2: #3a3833;
+      --ink-3: #7a7771;
+      --sand: #f5f2ec;
+      --sand-2: #eae5db;
+      --sand-3: #ddd7ca;
+      --cream: #faf8f4;
+      --accent: #c8532a;
+      --accent-light: #f4e9e3;
+      --accent-dark: #8c3318;
+      --border: rgba(15,14,12,0.12);
+      --border-strong: rgba(15,14,12,0.25);
+      --radius: 4px;
+      --radius-lg: 10px;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --shadow-sm: 0 1px 3px rgba(15,14,12,0.08), 0 1px 2px rgba(15,14,12,0.06);
+      --shadow: 0 4px 16px rgba(15,14,12,0.1), 0 2px 6px rgba(15,14,12,0.06);
+      --shadow-lg: 0 12px 40px rgba(15,14,12,0.12), 0 4px 16px rgba(15,14,12,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--cream);
+      min-height: 100vh;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250,248,244,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-logo { display: flex; align-items: center; }
+
+    .brand-name {
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-accent { color: var(--accent); }
+
+    .topbar-product {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-3);
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px 12px;
+      background: var(--sand);
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--sand);
+      margin-top: 0;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .footer-sep { color: var(--sand-3); font-size: 13px; }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      z-index: 9999;
+    }
+
+    /* ── SHELL ── */
+    .shell { max-width: 1200px; margin: 0 auto; padding: 0 24px 80px; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 64px 0 56px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 18px;
+      max-width: 560px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-text {
+      font-size: 15px;
+      color: var(--ink-3);
+      line-height: 1.7;
+      max-width: 500px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--border);
+      min-width: 220px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-item {
+      background: var(--cream);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .stat-value {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* ── MAIN GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 40px;
+      padding-top: 48px;
+      align-items: start;
+    }
+
+    .panel-head {
+      margin-bottom: 28px;
+    }
+
+    .panel-head h2 {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .panel-head p {
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    /* ── FORM ── */
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+
+    .form input,
+    .form select,
+    .form textarea {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      width: 100%;
+    }
+
+    .form input:focus,
+    .form select:focus,
+    .form textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200,83,42,0.12);
+    }
+
+    .form input::placeholder { color: var(--ink-3); }
+
+    .form select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%237a7771' d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+      padding-right: 36px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* ── ADVANCED ── */
+    .advanced {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .advanced summary {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      padding: 12px 16px;
+      cursor: pointer;
+      user-select: none;
+      background: var(--sand);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .advanced summary::-webkit-details-marker { display: none; }
+
+    .advanced summary::before {
+      content: '▸';
+      font-size: 10px;
+      transition: transform 0.2s;
+    }
+
+    .advanced[open] summary::before { transform: rotate(90deg); }
+
+    .advanced-body {
+      padding: 16px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+
+    .help {
+      font-size: 13px;
+      color: var(--ink-3);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .help code {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      background: var(--sand);
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--accent-dark);
+    }
+
+    #server-config {
+      font-size: 12px;
+      color: var(--ink-3);
+      font-style: italic;
+    }
+
+    /* ── BUTTONS ── */
+    .primary-btn {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background: var(--ink);
+      border: none;
+      border-radius: var(--radius);
+      padding: 14px 24px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      width: 100%;
+    }
+
+    .primary-btn:hover { background: var(--ink-2); }
+    .primary-btn:active { transform: scale(0.99); }
+
+    .btn-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .secondary-btn {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--ink-2);
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .secondary-btn:hover {
+      background: var(--sand);
+      border-color: var(--border-strong);
+    }
+
+    .small-btn { padding: 5px 10px; font-size: 11px; }
+
+    .result-block {
+      margin-bottom: 40px;
+    }
+
+    .block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .block-head h3 {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    /* ── STATUS ── */
+    .status {
+      font-size: 13px;
+      color: var(--ink-3);
+      padding: 10px 14px;
+      background: var(--sand);
+      border-radius: var(--radius);
+      border-left: 3px solid var(--sand-3);
+      margin-bottom: 32px;
+      transition: all 0.3s;
+    }
+
+    .status.loading {
+      border-left-color: var(--accent);
+      color: var(--accent-dark);
+      background: var(--accent-light);
+    }
+
+    .status.success {
+      border-left-color: #4a8c5c;
+      color: #2d5c3a;
+      background: #edf4f0;
+    }
+
+    .status.error {
+      border-left-color: #c84242;
+      color: #7a2020;
+      background: #fdeaea;
+    }
+
+    /* ── IMAGE GRID ── */
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .image-pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .empty-state {
+      font-size: 13px;
+      color: var(--ink-3);
+      font-style: italic;
+      padding: 32px 0;
+      text-align: center;
+      display: block;
+    }
+
+    .image-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .image-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .image-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200,83,42,0.15), var(--shadow);
+    }
+
+    .image-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+      background: var(--sand);
+    }
+
+    .image-meta {
+      padding: 10px 12px;
+    }
+
+    .image-meta h4 {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .image-meta p {
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-bottom: 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .image-link {
+      font-size: 11px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .image-link:hover { text-decoration: underline; }
+
+    .selected-image-note {
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    .selected-image-note.has-selection {
+      color: var(--accent-dark);
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    /* ── CONTENT CARDS ── */
+    .content-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .content-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .content-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--sand);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .content-card-head h4 {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+
+    .content-card textarea {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--ink);
+      background: #fff;
+      border: none;
+      padding: 16px;
+      width: 100%;
+      resize: vertical;
+      outline: none;
+    }
+
+    /* ── SCHEDULER ── */
+    .schedule-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 0 16px 16px;
+    }
+
+    .schedule-controls .schedule-input {
+      width: 100%;
+      height: 36px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--ink-2);
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0 10px;
+      outline: none;
+      transition: all 0.15s;
+    }
+
+    .schedule-controls .schedule-input:focus {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 3px rgba(200, 83, 42, 0.12);
+    }
+
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .schedule-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .schedule-item.failed {
+      background: rgba(200, 83, 42, 0.06);
+      border-color: rgba(200, 83, 42, 0.20);
+    }
+
+    .schedule-item.processing {
+      background: rgba(15, 14, 12, 0.03);
+    }
+
+    .schedule-item-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .schedule-item-meta {
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-top: 2px;
+      max-width: 64ch;
+    }
+
+    .schedule-item-actions {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* ── PREVIEW MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 14, 12, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 200;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(920px, 100%);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--sand);
+    }
+
+    .modal-head h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.05rem;
+    }
+
+    .modal-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 14px;
+    }
+
+    .preview-image {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .preview-row {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .preview-label {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 6px;
+    }
+
+    .preview-caption {
+      white-space: pre-wrap;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--ink);
+      max-height: 360px;
+      overflow: auto;
+    }
+
+    @media (max-width: 880px) {
+      .modal-body { grid-template-columns: 1fr; }
+    }
+
+    /* ── ICON SVG ── */
+    .icon-sprite { display: none; }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 40px 0;
+      color: var(--ink-3);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── SPINNER ── */
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: row; flex-wrap: wrap; }
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .shell { padding: 0 16px 60px; }
+      .hero { padding: 40px 0 36px; gap: 32px; }
+      h1 { font-size: 1.75rem; }
+    }
+
+    /* ── FADE IN ANIMATION ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .image-card, .content-card {
+      animation: fadeUp 0.35s ease both;
+    }
+
+    /* ── STICKY FORM HEADER ── */
+    .form-sticky-top {
+      position: sticky;
+      top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-logo">
+          <img src="assets/icons/favicon.ico" alt="AtechLab logo" width="22" height="22">
+        </span>
+        <span class="brand-name">Atech<span class="brand-accent">Lab</span></span>
+      </a>
+      <span class="topbar-product">FB Content Studio</span>
+    </div>
+  </nav>
+
+  <div class="shell">
+
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Atech Lab · FB Content Studio</p>
+        <h1>Tạo ảnh &amp; caption Facebook <em>nhanh hơn.</em></h1>
+        <p class="hero-text">
+          Nhập chủ đề và mô tả. Frontend sẽ gọi backend để tạo caption và tìm ảnh (Unsplash/Pexels),
+          rồi bạn có thể xem trước và hẹn giờ (endpoint <code>/schedule/post</code>).
+        </p>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-label">Nguồn ảnh</span>
+          <span class="stat-value">Unsplash (mặc định)</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Chế độ nội dung</span>
+          <span class="stat-value">Backend models (simple/gemini/huggingface/openai)</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Khởi chạy</span>
+          <span class="stat-value">Mở UI + chạy backend</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+
+      <!-- LEFT: FORM -->
+      <section class="panel">
+        <div class="form-sticky-top">
+          <div class="panel-head">
+            <h2>Thông tin bài viết</h2>
+            <p>Đầu vào để tìm ảnh và tạo nội dung.</p>
+          </div>
+
+          <form id="generator-form" class="form">
+
+            <label>
+              Chủ đề
+              <input id="topic" name="topic" placeholder="Ví dụ: skincare cho da nhạy cảm" required>
+            </label>
+
+            <label>
+              Mô tả (dùng để tạo caption + query ảnh)
+              <textarea id="description" name="description" rows="4" placeholder="Ví dụ: mẹ bỉm muốn chăm sóc da nhạy cảm, ưu tiên sản phẩm dịu nhẹ, CTA comment để được tư vấn." required></textarea>
+            </label>
+
+            <div class="form-row">
+              <label>
+                Model (backend)
+                <select id="model" name="model">
+                  <option value="simple">simple (free)</option>
+                  <option value="gemini">gemini</option>
+                  <option value="huggingface">huggingface</option>
+                  <option value="openai">openai</option>
+                </select>
+              </label>
+
+              <label>
+                Provider ảnh
+                <select id="provider" name="provider">
+                  <option value="unsplash">unsplash</option>
+                  <option value="pexels">pexels</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                Số caption
+                <input id="count" name="count" type="number" min="1" max="10" value="3">
+              </label>
+              <label>
+                Số ảnh
+                <input id="per_page" name="per_page" type="number" min="1" max="30" value="6">
+              </label>
+            </div>
+
+            <details class="advanced">
+              <summary>Cấu hình từ server</summary>
+              <div class="advanced-body">
+                <p class="help">
+                  Backend đọc khoá từ file <code>.env</code>. UI chỉ gọi API.
+                </p>
+                <label>
+                  API Base URL
+                  <input id="api-base" placeholder="http://127.0.0.1:8000" value="http://127.0.0.1:8000">
+                </label>
+                <div id="server-config">Đang kiểm tra backend...</div>
+              </div>
+            </details>
+
+            <button type="submit" class="primary-btn">
+              <span class="btn-inner">
+                <svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg>
+                Tạo ảnh và caption
+              </span>
+            </button>
+
+          </form>
+        </div>
+      </section>
+
+      <!-- RIGHT: RESULTS -->
+      <section class="panel results-panel">
+        <div class="panel-head">
+          <h2>Kết quả</h2>
+          <p>Chọn ảnh, chỉnh caption, xem trước và hẹn giờ.</p>
+        </div>
+
+        <div id="status" class="status">Sẵn sàng tạo nội dung.</div>
+
+        <!-- IMAGES -->
+        <div class="result-block">
+          <div class="block-head">
+            <h3>Gợi ý ảnh</h3>
+            <button id="refresh-images" class="secondary-btn" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+              Tìm ảnh lại
+            </button>
+          </div>
+          <div id="selected-image-note" class="selected-image-note">
+            Chưa chọn ảnh. Bấm vào một ảnh để đánh dấu ảnh sẽ đăng.
+          </div>
+          <div id="image-grid" class="image-grid empty-state">
+            Chưa có ảnh. Hãy tạo nội dung trước.
+          </div>
+        </div>
+
+        <div class="section-divider">Caption</div>
+
+        <!-- CAPTIONS -->
+        <div class="result-block">
+          <div class="block-head">
+            <h3>Caption Facebook</h3>
+            <button id="copy-all" class="secondary-btn" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+              Copy tất cả
+            </button>
+          </div>
+          <div id="content-list" class="content-list empty-state">
+            Chưa có caption. Hãy tạo nội dung trước.
+          </div>
+        </div>
+
+        <div class="section-divider">Hẹn giờ</div>
+
+        <!-- SCHEDULES -->
+        <div class="result-block">
+          <div class="block-head">
+            <h3>Lịch hẹn đăng</h3>
+            <button id="refresh-schedules" class="secondary-btn" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+              Tải lại
+            </button>
+          </div>
+          <div id="schedule-list" class="schedule-list empty-state">
+            Chưa có lịch hẹn. Hãy chọn giờ đăng trong từng caption.
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  </div><!-- /.shell -->
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">
+        <svg width="16" height="16" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="22" height="22" rx="6" fill="#0f0e0c"/>
+          <path d="M6 16L11 6L16 16" stroke="#faf8f4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.8 13H14.2" stroke="#c8532a" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <strong>AtechLab</strong>
+      </span>
+      <span class="footer-sep">·</span>
+      <span class="footer-copy">FB Content Studio</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-copy">© 2025 Atech Lab. All rights reserved.</span>
+    </div>
+  </footer>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1Zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16h-9V7h9v14Z"/>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 6V3L8 7l4 4V8c2.76 0 5 2.24 5 5a5 5 0 1 1-8.66-3.54L6.9 8.02A7 7 0 1 0 12 6Z"/>
+    </symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M5 2l1.1 3.3L9.4 6.4 6.1 7.5 5 10.8 3.9 7.5.6 6.4 3.9 5.3 5 2Zm14 3l1.6 4.7 4.7 1.6-4.7 1.6L19 17.6l-1.6-4.7-4.7-1.6 4.7-1.6L19 5Zm-6.1 6.2L14 14l3 1-3 1-1.1 3.8L11.8 16l-3-1 3-1 1.1-2.8Z"/>
+    </symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M2 21V13l14-1-14-1V3l20 9-20 9Z"/>
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M7 2h2v2h6V2h2v2h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3V2Zm15 8H4v10h18V10Zm0-4H4v2h18V6Z"/>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2Zm1 6h2v10h-2V9Zm4 0h2v10h-2V9ZM7 9h2v10H7V9Z"/>
+    </symbol>
+  </svg>
+
+  <!-- TEMPLATES -->
+  <template id="image-card-template">
+    <article class="image-card">
+      <img alt="">
+      <div class="image-meta">
+        <h4></h4>
+        <p></p>
+        <a class="image-link" target="_blank" rel="noreferrer">Xem nguồn ảnh</a>
+      </div>
+    </article>
+  </template>
+
+  <template id="content-card-template">
+    <article class="content-card">
+      <div class="content-card-head">
+        <h4></h4>
+        <button class="secondary-btn small-btn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+          Copy
+        </button>
+      </div>
+      <textarea rows="10" spellcheck="false"></textarea>
+    </article>
+  </template>
+
+  <!-- PREVIEW MODAL -->
+  <div id="preview-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="preview-title">Xem trước bài đăng</h3>
+        <button id="preview-close" class="secondary-btn small-btn" type="button">Đóng</button>
+      </div>
+      <div class="modal-body">
+        <img id="preview-image" class="preview-image" alt="Ảnh xem trước">
+        <div class="preview-meta">
+          <div class="preview-row">
+            <div class="preview-label">Thời gian</div>
+            <div id="preview-time" class="preview-value">—</div>
+          </div>
+          <div class="preview-row">
+            <div class="preview-label">Caption</div>
+            <div id="preview-caption" class="preview-caption"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

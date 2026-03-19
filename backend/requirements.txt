@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+pydantic
+requests 
+python-dotenv
+fastapi-mail
+openai
+httpx
+redis
+google-genai
+huggingface_hub
+pytest 
+pytest-asyncio
